@@ -113,12 +113,12 @@ class ColorTilesScreensaverView: ScreenSaverView {
         var yPosition: CGFloat = window.contentView!.bounds.height - 40
         
         // Grid Size Section
-        let gridLabel = NSTextField(labelWithString: "Grid Size: 8 × 8 to 20 × 20")
+        let gridLabel = NSTextField(labelWithString: "Grid Size: 4 × 4 to 100 × 100")
         gridLabel.frame = NSRect(x: 20, y: yPosition, width: 350, height: 20)
         view.addSubview(gridLabel)
         yPosition -= 30
-        
-        let gridSlider = NSSlider(value: Double(gridSize), minValue: 8, maxValue: 20, target: self, action: #selector(updateGridSizeLabel))
+
+        let gridSlider = NSSlider(value: Double(gridSize), minValue: 4, maxValue: 100, target: self, action: #selector(updateGridSizeLabel))
         gridSlider.frame = NSRect(x: 20, y: yPosition, width: 280, height: 20)
         gridSlider.tag = 1
         view.addSubview(gridSlider)
@@ -131,12 +131,12 @@ class ColorTilesScreensaverView: ScreenSaverView {
         yPosition -= 40
         
         // Animation Speed Section
-        let speedLabel = NSTextField(labelWithString: "Animation Speed: 0.5x to 2.0x")
+        let speedLabel = NSTextField(labelWithString: "Animation Speed: 0.1x to 4.0x")
         speedLabel.frame = NSRect(x: 20, y: yPosition, width: 350, height: 20)
         view.addSubview(speedLabel)
         yPosition -= 30
-        
-        let speedSlider = NSSlider(value: Double(animationSpeedFactor), minValue: 0.5, maxValue: 2.0, target: self, action: #selector(updateSpeedLabel))
+
+        let speedSlider = NSSlider(value: Double(animationSpeedFactor), minValue: 0.1, maxValue: 4.0, target: self, action: #selector(updateSpeedLabel))
         speedSlider.frame = NSRect(x: 20, y: yPosition, width: 280, height: 20)
         speedSlider.tag = 2
         view.addSubview(speedSlider)
