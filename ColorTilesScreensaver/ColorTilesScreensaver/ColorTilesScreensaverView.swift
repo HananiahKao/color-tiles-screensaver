@@ -95,10 +95,12 @@ class ColorTilesScreensaverView: ScreenSaverView {
     }
     
     override var hasConfigureSheet: Bool {
+        NSLog("ColorTilesScreensaver: hasConfigureSheet called")
         return true
     }
-    
+
     override var configureSheet: NSWindow? {
+        NSLog("ColorTilesScreensaver: configureSheet called")
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 420, height: 300),
                              styleMask: [.titled, .closable],
                              backing: .buffered,
