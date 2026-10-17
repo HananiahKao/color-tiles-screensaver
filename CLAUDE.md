@@ -52,13 +52,16 @@ The screensaver is implemented as a single Swift class that inherits from `Scree
 
 The screensaver provides a configuration sheet accessible via System Settings:
 
-**Grid Size:** Adjustable from 8×8 to 20×20 tiles
+**Grid Size:** Adjustable from 4×4 to 100×100 tiles
 - Default: 12×12
 - Stored in `ScreenSaverDefaults` under key `gridSize`
-- Larger grids use more CPU; smaller grids have chunkier appearance
+- Larger grids (50×50+) use significantly more CPU; smaller grids (4×4-10×10) have very coarse appearance
+- Sweet spot for most systems: 8×8 to 30×30
 
-**Animation Speed:** Adjustable from 0.5x to 2.0x
+**Animation Speed:** Adjustable from 0.1x to 4.0x
 - Default: 1.0x (33 FPS)
+- 0.1x = very slow, meditative animations
+- 4.0x = very fast, frenzied color changes
 - Modifies the `animationTimeInterval` to speed up or slow down color changes
 - Stored in `ScreenSaverDefaults` under key `animationSpeed`
 
