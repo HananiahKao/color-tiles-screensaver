@@ -99,16 +99,18 @@ class ColorTilesScreensaverView: ScreenSaverView {
     }
     
     override var configureSheet: NSWindow? {
-        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 400, height: 280),
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 420, height: 300),
                              styleMask: [.titled, .closable],
                              backing: .buffered,
                              defer: false)
-        
-        window.title = "ColorTiles Screensaver Settings"
+
+        window.title = "ColorTiles Settings"
         window.isReleasedWhenClosed = false
-        
-        let view = NSView(frame: window.contentView!.bounds)
+
+        guard let contentView = window.contentView else { return nil }
+        let view = NSView(frame: contentView.bounds)
         view.wantsLayer = true
+        contentView.addSubview(view)
         
         var yPosition: CGFloat = window.contentView!.bounds.height - 40
         
