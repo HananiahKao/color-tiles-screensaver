@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Color Tiles Screensaver is a native macOS screensaver bundle (`.saver`) built with Swift and the ScreenSaver framework. It displays an animated 12×12 grid of colorful tiles that continuously shift and morph colors in harmonious and sometimes creatively unexpected ways. The screensaver runs at approximately 33 FPS with smooth color transitions and is designed to be visually engaging while maintaining system performance.
+Color Tiles Screensaver is a native macOS screensaver bundle (`.saver`) built with Swift and the ScreenSaver framework. It displays an animated grid of colorful tiles that continuously shift and morph colors in harmonious and sometimes creatively unexpected ways. The screensaver runs at approximately 33 FPS with smooth color transitions and is designed to be visually engaging while maintaining system performance. Users can customize the grid size (8×8 to 20×20) and animation speed (0.5x to 2.0x) via System Settings.
 
 ## Directory Structure
 
@@ -44,9 +44,28 @@ The screensaver is implemented as a single Swift class that inherits from `Scree
   - Brightness: 0.3–0.9 (maintains visibility on black background)
 
 **Rendering:**
-- Core Graphics rendering with rounded rectangles (2pt radius)
+- Core Graphics rendering with sharp rectangles (seamless grid)
 - Full screen resolution support
 - Black background for contrast
+
+## User Settings
+
+The screensaver provides a configuration sheet accessible via System Settings:
+
+**Grid Size:** Adjustable from 8×8 to 20×20 tiles
+- Default: 12×12
+- Stored in `ScreenSaverDefaults` under key `gridSize`
+- Larger grids use more CPU; smaller grids have chunkier appearance
+
+**Animation Speed:** Adjustable from 0.5x to 2.0x
+- Default: 1.0x (33 FPS)
+- Modifies the `animationTimeInterval` to speed up or slow down color changes
+- Stored in `ScreenSaverDefaults` under key `animationSpeed`
+
+Settings are persisted automatically and loaded when the screensaver starts. Users access settings by:
+1. Open System Settings > Screen Saver
+2. Select "ColorTiles Screensaver"
+3. Click the "Options" button to open the configuration sheet
 
 ## Common Commands
 
@@ -93,19 +112,25 @@ The screensaver runs as a bundle process. To debug:
 
 ## Customization Points
 
-Edit `ColorTilesScreensaverView.swift` to modify:
+**User-Configurable (via System Settings):**
+- **Grid size** — 8×8 to 20×20 (default: 12×12)
+- **Animation speed** — 0.5x to 2.0x (default: 1.0x)
 
-- **gridSize** — Grid dimensions (currently 12×12)
-- **animationTimeInterval** — Frame interval in seconds; lower = faster (currently 1.0/33.0 ≈ 30ms)
+**Code-Configurable (edit `ColorTilesScreensaverView.swift`):**
+- **Default grid size** — Change `private let gridSize: Int = 12` on line 13
 - **Color change probabilities** — Modify the 0.15 and 0.2 thresholds in `animateOneFrame()`
 - **Color shift ranges** — Adjust the random ranges for hue/saturation/brightness drift
-- **Tile appearance** — Corner radius (currently 2.0), colors, background, etc.
+- **Tile appearance** — Colors, background, gap handling, etc.
 
-### Example: Speed up animation
-Change line 21 to: `animationTimeInterval = 1.0 / 60.0` for ~60 FPS
+### Example: Change default grid size to 16×16
+Edit line 13: `private var gridSize: Int = 16`
 
-### Example: Larger grid
-Change line 14 to: `private let gridSize: Int = 16` for 16×16 tiles
+### Example: Adjust color drift speeds
+In `animateOneFrame()`, modify lines like:
+```swift
+tiles[row][col].hue = (tiles[row][col].hue + CGFloat.random(in: 0.01..<0.15))...
+```
+Change the range (0.01..<0.15) to adjust hue shift speed
 
 ## Performance Notes
 
