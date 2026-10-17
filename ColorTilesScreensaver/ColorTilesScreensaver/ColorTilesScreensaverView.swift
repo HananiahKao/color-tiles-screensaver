@@ -184,23 +184,27 @@ class ColorTilesScreensaverView: ScreenSaverView {
     }
     
     @objc private func saveSettingsAndClose(_ sender: NSButton) {
-        if let window = sender.window {
-            let contentView = window.contentView!
-            
-            if let gridSlider = contentView.viewWithTag(1) as? NSSlider {
-                gridSize = Int(gridSlider.doubleValue)
+        guard let window = sender.window else { return }
+        let contentView = window.contentView!
+
+        if let gridSlider = contentView.viewWithTag(1) as? NSSlider {
+            gridSize = Int(gridSlider.doubleValue)
+        }
+
+        if let speedSlider = contentView.viewWithTag(2) as? NSSlider {
+            animationSpeedFactor = CGFloat(speedSlider.doubleValue)
+        }
+
+        savePreferences()
+        updateAnimationInterval()
+        initializeTiles()
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.01) {
+            if let sheetParent = window.sheetParent {
+                sheetParent.endSheet(window)
+            } else {
+                window.performClose(nil)
             }
-            
-            if let speedSlider = contentView.viewWithTag(2) as? NSSlider {
-                animationSpeedFactor = CGFloat(speedSlider.doubleValue)
-            }
-            
-            savePreferences()
-            updateAnimationInterval()
-            initializeTiles()
-            
-            window.close()
-            setNeedsDisplay(bounds)
         }
     }
     
