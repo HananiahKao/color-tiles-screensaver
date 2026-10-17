@@ -52,7 +52,7 @@ class ColorTilesScreensaverView: ScreenSaverView {
                 let x = CGFloat(col) * tileWidth
                 let y = bounds.height - CGFloat(row + 1) * tileHeight
                 let tileRect = NSRect(x: x, y: y, width: tileWidth, height: tileHeight)
-                let path = NSBezierPath(roundedRect: tileRect, xRadius: 2.0, yRadius: 2.0)
+                let path = NSBezierPath(rect: tileRect)
                 path.fill()
             }
         }
