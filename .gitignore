@@ -1,0 +1,12 @@
+# Build artifacts
+*.scr
+build/
+DerivedData/
+
+# .NET
+bin/
+obj/
+
+# Xcode user state
+*.xcuserstate
+xcuserdata/
