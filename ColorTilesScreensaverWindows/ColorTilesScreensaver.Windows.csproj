@@ -9,8 +9,8 @@
     <AssemblyName>ColorTilesScreensaver</AssemblyName>
     <RootNamespace>ColorTilesScreensaver</RootNamespace>
     <SelfContained>true</SelfContained>
-    <PublishTrimmed>true</PublishTrimmed>
-    <TrimMode>link</TrimMode>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
   </PropertyGroup>
 
 </Project>
